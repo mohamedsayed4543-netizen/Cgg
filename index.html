@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الحاسب الآلي | صفحة ببساطة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDF0F4;
+    --paper-card:#FFFFFF;
+    --ink:#16233F;
+    --ink-soft:#4A5773;
+    --ink-faint:#8A93A8;
+    --seal:#B23A2E;
+    --seal-dark:#8C2C22;
+    --gold:#C99A3B;
+    --line:#D7DCE5;
+    --ok:#2E7D4F;
+    --bad:#B23A2E;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:linear-gradient(var(--line) 1px, transparent 1px);
+    background-size:100% 42px;
+    font-family:'Tajawal',sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    padding-bottom:90px;
+  }
+  h1,h2,h3,.display{font-family:'Cairo',sans-serif;}
+  button{font-family:'Tajawal',sans-serif;cursor:pointer;}
+
+  .stamp{
+    width:70px;height:70px;border-radius:50%;
+    border:3px solid var(--seal);
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-6deg);position:relative;flex-shrink:0;
+    box-shadow:inset 0 0 0 3px rgba(178,58,46,0.15);
+  }
+  .stamp::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(178,58,46,0.55);border-radius:50%;}
+  .stamp span{font-family:'Cairo',sans-serif;font-weight:900;font-size:18px;color:var(--seal);}
+
+  .wrap{max-width:760px;margin:0 auto;padding:26px 20px 20px;}
+
+  .top-strip{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--paper-card);border-bottom:1px solid var(--line);
+    padding:12px 20px;position:sticky;top:0;z-index:15;flex-wrap:wrap;gap:10px;
+  }
+  .top-strip .brand{display:flex;align-items:center;gap:12px;}
+  .top-strip .brand h2{font-size:15px;margin:0;font-weight:900;}
+  .top-strip .brand span{font-size:11px;color:var(--ink-faint);font-weight:700;}
+  .top-strip .stamp{width:38px;height:38px;}
+  .top-strip .stamp span{font-size:11px;}
+
+  .home-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    background:transparent;border:1.5px solid var(--line);color:var(--ink);
+    padding:8px 14px;border-radius:9px;font-weight:800;font-size:13px;
+  }
+  .home-btn:hover{border-color:var(--ink-soft);}
+
+  .card{
+    background:var(--paper-card);border:1px solid var(--line);
+    border-radius:18px;padding:30px 26px;
+    box-shadow:0 18px 40px -24px rgba(22,35,63,0.35);
+  }
+
+  .center-screen{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;}
+  .center-screen h1{font-size:26px;margin:6px 0 0;font-weight:900;}
+  .center-screen p{color:var(--ink-soft);font-size:14.5px;line-height:1.9;margin:0;}
+
+  .meta-badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;}
+  .meta-badges span{
+    background:#F4EEDC;color:var(--gold);border:1px solid #E7D9AE;
+    font-size:12px;font-weight:800;padding:6px 14px;border-radius:20px;
+  }
+
+  .credit-line{font-size:12.5px;color:var(--ink-faint);font-weight:700;margin-top:2px;}
+
+  .telegram-box{
+    background:#F0F6FF;border:1.5px dashed #B9D3F5;border-radius:14px;
+    padding:16px 18px;text-align:right;margin:8px 0;width:100%;
+  }
+  .telegram-box b{color:var(--ink);}
+  .telegram-box p{margin:6px 0 12px;color:var(--ink-soft);font-size:13.5px;line-height:1.8;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 22px;border-radius:11px;border:none;
+    font-weight:800;font-size:15px;transition:transform .12s, opacity .12s;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-seal{background:var(--seal);color:#fff;}
+  .btn-seal:hover{background:var(--seal-dark);}
+  .btn-telegram{background:#229ED9;color:#fff;width:100%;}
+  .btn-telegram:hover{opacity:.9;}
+  .btn-outline{background:transparent;border:1.5px solid var(--line);color:var(--ink);}
+  .btn:disabled{opacity:.5;}
+
+  /* quiz */
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:10px;flex-wrap:wrap;}
+  .q-count{font-weight:900;font-size:14px;color:var(--ink-soft);}
+  .timer-wrap{display:flex;align-items:center;gap:8px;}
+  .timer-num{font-family:'Cairo',sans-serif;font-weight:900;font-size:18px;min-width:30px;text-align:center;}
+  .timer-track{width:120px;height:8px;background:var(--line);border-radius:6px;overflow:hidden;}
+  .timer-fill{height:100%;background:var(--seal);width:100%;transition:width 1s linear, background .3s;}
+
+  .progress-track{height:5px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:20px;}
+  .progress-fill{height:100%;background:var(--gold);transition:width .3s;}
+
+  .q-text{font-size:18px;font-weight:800;line-height:1.8;margin:0 0 22px;}
+
+  .options{display:flex;flex-direction:column;gap:11px;}
+  .opt{
+    text-align:right;padding:14px 16px;border-radius:11px;
+    border:1.5px solid var(--line);background:#FAFBFC;
+    font-size:15px;font-weight:700;color:var(--ink);
+    transition:border-color .15s, background .15s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--ink-soft);}
+  .opt.correct{background:#E9F5EE;border-color:var(--ok);color:var(--ok);}
+  .opt.wrong{background:#FBEAE8;border-color:var(--bad);color:var(--bad-dark, #8C2C22);}
+  .opt:disabled{cursor:default;}
+
+  /* results */
+  .score-ring{
+    width:150px;height:150px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    border:10px solid var(--line);position:relative;margin:10px 0;
+  }
+  .score-ring .num{font-family:'Cairo',sans-serif;font-weight:900;font-size:32px;color:var(--ink);}
+  .score-ring .lbl{font-size:12px;color:var(--ink-faint);font-weight:700;}
+
+  .review-list{width:100%;text-align:right;margin-top:10px;}
+  .review-item{
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;
+    background:#FAFBFC;
+  }
+  .review-item .rq{font-weight:800;font-size:14px;margin-bottom:8px;}
+  .review-item .ra{font-size:13px;margin:3px 0;}
+  .review-item .ra.correct{color:var(--ok);font-weight:700;}
+  .review-item .ra.wrong{color:var(--bad);font-weight:700;}
+  .toggle-review{background:transparent;border:none;color:var(--seal);font-weight:800;text-decoration:underline;font-size:13.5px;margin-top:10px;}
+
+  .whatsapp-fab{
+    position:fixed;bottom:22px;left:22px;z-index:20;
+    display:flex;align-items:center;gap:8px;
+    background:#1F8A4C;color:#fff;padding:13px 18px;border-radius:30px;
+    text-decoration:none;font-weight:800;font-size:14px;
+    box-shadow:0 10px 24px -8px rgba(31,138,76,0.55);
+  }
+  .hidden{display:none !important;}
+  @media (max-width:520px){
+    .wrap{padding:16px 12px;}
+    .card{padding:22px 16px;}
+    .whatsapp-fab span{display:none;}
+    .whatsapp-fab{padding:13px;border-radius:50%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top-strip">
+  <div class="brand">
+    <div class="stamp"><span>صفحة</span></div>
+    <div>
+      <h2>اختبار الحاسب الآلي</h2>
+      <span>صفحة ببساطة &middot; مسابقة التنظيم والإدارة</span>
+    </div>
+  </div>
+  <button class="home-btn" id="home-btn-top">🏠 الصفحة الرئيسية</button>
+</div>
+
+<div class="wrap">
+  <div id="app"></div>
+</div>
+
+<a class="whatsapp-fab" id="whatsapp-fab" href="#" target="_blank" rel="noopener">💬 <span>تواصل واتساب</span></a>
+
+<script>
+const WHATSAPP_NUMBER = "201505191893";
+const TOTAL_TIME_PER_Q = 30; // seconds
+document.getElementById("whatsapp-fab").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+document.getElementById("home-btn-top").addEventListener("click", goHome);
+function goHome(){
+  try{
+    window.close();
+    setTimeout(() => {
+      if(!window.closed){
+        alert("لإغلاق الاختبار والعودة لمنصة صفحة، أغلق هذا التبويب من متصفحك.");
+      }
+    }, 250);
+  }catch(e){
+    alert("لإغلاق الاختبار والعودة لمنصة صفحة، أغلق هذا التبويب من متصفحك.");
+  }
+}
+
+const QUESTIONS = [
+["من وحدات الإدخال في الحاسب الآلي؟", ["الطابعة","الفأرة","السماعات","الشاشة"], 1],
+["من وحدات الإخراج في الحاسب الآلي؟", ["الميكروفون","لوحة المفاتيح","الطابعة","الماسح الضوئي"], 2],
+["تعتبر شاشة اللمس (Touch Screen) وحدة؟", ["إدخال فقط","إخراج فقط","إدخال وإخراج معًا","تخزين فقط"], 2],
+["اختصار LAN يشير إلى؟", ["شبكة محلية ضيقة النطاق","شبكة واسعة عالمية","بروتوكول إنترنت","نظام تشغيل"], 0],
+["اختصار WAN يشير إلى؟", ["شبكة محلية","الشبكة الواسعة","بروتوكول الإنترنت","نظام تشغيل"], 1],
+["اختصار IP في مجال الشبكات يعني؟", ["Internet Protocol","Internal Process","Input Program","International Provider"], 0],
+["اختصار ICDL يشير إلى؟", ["رخصة قيادة السيارة","رخصة القيادة الدولية للحاسب الآلي","نظام تشغيل","لغة برمجة"], 1],
+["إذا توقف مؤشر الفأرة عن العمل، أول خطوة يُفضل التحقق منها؟", ["تغيير الجهاز بالكامل","التحقق من التوصيلات (USB) أو البطاريات","إعادة تركيب نظام التشغيل","حذف كل الملفات"], 1],
+["أصغر وحدة تخزين في الحاسب الآلي هي؟", ["البايت","البت","الميجابايت","الجيجابايت"], 1],
+["الوحدة المكوّنة من 8 بت تسمى؟", ["كيلوبايت","بايت","ميجابايت","تيرابايت"], 1],
+["الامتداد المستخدم للملفات التنفيذية هو؟", [".txt",".exe",".jpg",".doc"], 1],
+["امتداد ملفات الصور الثابتة الشائع هو؟", [".mp3",".exe",".jpeg",".html"], 2],
+["امتداد الصور المتحركة هو؟", [".gif",".png",".mp3",".exe"], 0],
+["امتداد ملفات الصوت الشائع هو؟", [".mp3",".gif",".exe",".html"], 0],
+["كلما زادت دقة الصورة (عدد البيكسلات)، فإن وضوح الصورة؟", ["يزداد","يقل","يثبت","يختفي"], 0],
+["الذاكرة التي تفقد محتوياتها بانقطاع التيار الكهربائي تسمى؟", ["ROM","RAM","Hard Disk","SSD"], 1],
+["الذاكرة الدائمة التي تخزن التعليمات الأساسية لتشغيل الجهاز تسمى؟", ["RAM","ROM","Cache","USB"], 1],
+["من وحدات التخزين الثانوية في الحاسب الآلي؟", ["RAM فقط","ROM فقط","HDD و SSD","الشاشة"], 2],
+["البرنامج المستخدم لعمل الجداول الحسابية هو؟", ["Word","Excel","PowerPoint","Access"], 1],
+["البرنامج المستخدم لعمل العروض التقديمية هو؟", ["Excel","Access","PowerPoint","Word"], 2],
+["البرنامج المستخدم لعمل قواعد البيانات هو؟", ["Excel","PowerPoint","Word","Access"], 3],
+["في برنامج Excel، تُسمى الأعمدة بـ؟", ["أرقام (1، 2، 3)","حروف (A، B، C)","رموز خاصة","أسماء عشوائية"], 1],
+["في برنامج Excel، تُسمى الصفوف بـ؟", ["حروف (A، B، C)","أرقام (1، 2، 3)","تواريخ","رموز"], 1],
+["ورقة العمل داخل برنامج Excel تسمى؟", ["Cell","Sheet","Row","Column"], 1],
+["نقطة تقاطع الصف مع العمود في Excel تسمى؟", ["Sheet","Column","Cell","Row"], 2],
+["اختصار لوحة المفاتيح لجعل النص خطًا عريضًا (Bold)؟", ["Ctrl+I","Ctrl+U","Ctrl+B","Ctrl+P"], 2],
+["اختصار لوحة المفاتيح لجعل النص مائلًا (Italic)؟", ["Ctrl+I","Ctrl+B","Ctrl+U","Ctrl+X"], 0],
+["اختصار لوحة المفاتيح لوضع خط تحت النص (Underline)؟", ["Ctrl+U","Ctrl+B","Ctrl+I","Ctrl+Y"], 0],
+["اختصار لوحة المفاتيح لنسخ النص المحدد؟", ["Ctrl+V","Ctrl+X","Ctrl+C","Ctrl+Z"], 2],
+["اختصار لوحة المفاتيح لقص النص المحدد؟", ["Ctrl+C","Ctrl+X","Ctrl+V","Ctrl+A"], 1],
+["اختصار لوحة المفاتيح للصق النص؟", ["Ctrl+C","Ctrl+X","Ctrl+V","Ctrl+S"], 2],
+["المفتاح المستخدم للتدقيق الإملائي والنحوي في Word هو؟", ["F1","F3","F5","F7"], 3],
+["اختصار MOS يشير إلى شهادة؟", ["Microsoft Office Specialist","Microsoft Operating System","Master Office Software","Main Office System"], 0],
+["من أنظمة التشغيل المعروفة؟", ["Windows و Linux","Excel و Word","Chrome و Firefox","HTML و CSS"], 0],
+["اختصار Shift+Delete يُستخدم لـ؟", ["النقل إلى سلة المحذوفات","الحذف النهائي مباشرة","النسخ","التحديد"], 1],
+["اختصار ALU يشير إلى؟", ["Arithmetic Logic Unit","Automatic Language Unit","Advanced Logic Update","Application Layer Unit"], 0],
+["اختصار WWW يشير إلى؟", ["World Wide Web","World Web Wide","Wide World Web","Web World Wide"], 0],
+["تُستخدم لغة HTML بشكل أساسي في؟", ["إنشاء وهيكلة صفحات الويب","عمل جداول حسابية","تشغيل نظام التشغيل","تصميم الشعارات فقط"], 0],
+["اختصار HTTP يعني؟", ["Hyper Text Transfer Protocol","Home Text Transfer Process","High Tech Transfer Protocol","Hyper Type Transfer Program"], 0],
+["اختصار لوحة المفاتيح للتبديل بين اللغة العربية والإنجليزية غالبًا هو؟", ["Ctrl+Shift","Alt+Shift","Alt+Tab","Ctrl+Alt"], 1],
+["المفتاح المستخدم لفتح نافذة المساعدة (Help) في أغلب البرامج هو؟", ["F1","F2","F3","F7"], 0],
+["المفتاح المستخدم لإعادة تسمية ملف أو مجلد هو؟", ["F1","F2","F5","F7"], 1],
+["اختصار لإغلاق نافذة مفتوحة نشطة هو؟", ["Alt+F4","Ctrl+F4","Alt+Tab","Ctrl+W"], 0],
+["الرمز (@) في عنوان البريد الإلكتروني يُعرف شعبيًا باسم؟", ["العنكبوت","الحلزون","الهاشتاج","النجمة"], 1],
+["رمز الوسم (#) يُعرف شعبيًا باسم؟", ["الحلزون","الهاشتاج (الشباك أو العنكبوت)","الأمبرساند","النجمة"], 1],
+["البريد الإلكتروني (E-mail) يُستخدم من أجل؟", ["تصميم الصور فقط","إرسال واستقبال الرسائل الإلكترونية","تشغيل الألعاب","برمجة المواقع"], 1],
+["مجلد Inbox في البريد الإلكتروني يحتوي على؟", ["الرسائل المرسلة","الرسائل الواردة","الرسائل المزعجة","الرسائل المحذوفة"], 1],
+["مجلد Sent في البريد الإلكتروني يحتوي على؟", ["الرسائل الواردة","الرسائل المرسلة","الرسائل المزعجة","المسودات"], 1],
+["مجلد Spam في البريد الإلكتروني يحتوي على؟", ["الرسائل الواردة","الرسائل المرسلة","الرسائل المزعجة أو غير المرغوب فيها","المسودات"], 2],
+["عند الرغبة في إرفاق ملف مع رسالة بريد إلكتروني نستخدم خيار؟", ["CC","BCC","Attachment","Subject"], 2],
+];
+
+let state = {
+  screen: "start",
+  current: 0,
+  answers: new Array(QUESTIONS.length).fill(null),
+  timeLeft: TOTAL_TIME_PER_Q,
+  timerId: null,
+  locked: false,
+  showReview: false,
+};
+
+function render(){
+  const app = document.getElementById("app");
+  if(state.screen === "start") app.innerHTML = startView();
+  else if(state.screen === "quiz") app.innerHTML = quizView();
+  else if(state.screen === "result") app.innerHTML = resultView();
+  bind();
+}
+
+function startView(){
+  return `
+  <div class="card center-screen">
+    <div class="stamp" style="width:78px;height:78px;"><span style="font-size:20px;">صفحة</span></div>
+    <h1>اختبار الحاسب الآلي</h1>
+    <p>محاكاة حقيقية لاختبارات محور الحاسب الآلي في مسابقات الجهاز المركزي للتنظيم والإدارة</p>
+    <div class="meta-badges">
+      <span>📋 50 سؤال</span>
+      <span>⏱ 30 ثانية لكل سؤال</span>
+      <span>🎯 اختيار من متعدد</span>
+    </div>
+    <p class="credit-line">إعداد: مستر محمد سيد &nbsp;|&nbsp; مس نورهان إبراهيم</p>
+
+    <div class="telegram-box">
+      <p><b>📢 معسكر التليجرام الشامل</b><br>
+      اشترك في معسكر التليجرام الخاص بـ"صفحة ببساطة" وهتلاقي جميع اختبارات المسابقة أول بأول باشتراك رمزي بسيط.</p>
+      <a class="btn btn-telegram" id="telegram-btn" href="#" target="_blank" rel="noopener">📲 اشترك في المعسكر الآن</a>
+    </div>
+
+    <button class="btn btn-seal" id="start-btn" style="width:100%;">ابدأ الاختبار الآن</button>
+  </div>`;
+}
+
+function quizView(){
+  const idx = state.current;
+  const [q, opts] = QUESTIONS[idx];
+  const pct = Math.round(((idx) / QUESTIONS.length) * 100);
+  const timePct = Math.round((state.timeLeft / TOTAL_TIME_PER_Q) * 100);
+  const timeColor = state.timeLeft <= 10 ? "var(--seal)" : "var(--gold)";
+  return `
+  <div class="card">
+    <div class="quiz-top">
+      <span class="q-count">السؤال ${idx+1} من ${QUESTIONS.length}</span>
+      <div class="timer-wrap">
+        <div class="timer-track"><div class="timer-fill" style="width:${timePct}%;background:${timeColor};"></div></div>
+        <span class="timer-num" style="color:${timeColor};">${state.timeLeft}</span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+    <p class="q-text">${escapeHtml(q)}</p>
+    <div class="options">
+      ${opts.map((o,i) => `<button class="opt" data-i="${i}">${escapeHtml(o)}</button>`).join("")}
+    </div>
+  </div>`;
+}
+
+function resultView(){
+  const correctCount = state.answers.filter((a,i) => a === QUESTIONS[i][2]).length;
+  const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+  const ringColor = pct >= 70 ? "var(--ok)" : pct >= 50 ? "var(--gold)" : "var(--seal)";
+  return `
+  <div class="card center-screen">
+    <h1>نتيجتك في الاختبار</h1>
+    <div class="score-ring" style="border-color:${ringColor};">
+      <span class="num">${correctCount}/${QUESTIONS.length}</span>
+      <span class="lbl">${pct}%</span>
+    </div>
+    <p>${pct >= 70 ? "أداء ممتاز! استمر في المذاكرة بنفس الطريقة." : pct >= 50 ? "أداء جيد، راجع الأسئلة اللي غلطت فيها وحاول تاني." : "ابدأ بمراجعة محور الحاسب الآلي أكتر وحاول الاختبار تاني."}</p>
+
+    <div class="telegram-box">
+      <p><b>📢 معسكر التليجرام الشامل</b><br>
+      كل اختبارات المسابقة أول بأول من خلال معسكر التليجرام الخاص بـ"صفحة ببساطة" باشتراك رمزي.</p>
+      <a class="btn btn-telegram" id="telegram-btn-2" href="#" target="_blank" rel="noopener">📲 اشترك في المعسكر</a>
+    </div>
+
+    <button class="toggle-review" id="toggle-review-btn">${state.showReview ? "إخفاء" : "عرض"} مراجعة الإجابات</button>
+    <div class="review-list ${state.showReview ? "" : "hidden"}" id="review-list">
+      ${QUESTIONS.map((item, i) => {
+        const [q, opts, correct] = item;
+        const userAns = state.answers[i];
+        const isCorrect = userAns === correct;
+        return `
+        <div class="review-item">
+          <div class="rq">${i+1}. ${escapeHtml(q)}</div>
+          <div class="ra ${isCorrect ? "correct":"wrong"}">إجابتك: ${userAns === null ? "بدون إجابة" : escapeHtml(opts[userAns])}</div>
+          ${isCorrect ? "" : `<div class="ra correct">الإجابة الصحيحة: ${escapeHtml(opts[correct])}</div>`}
+        </div>`;
+      }).join("")}
+    </div>
+
+    <div style="display:flex;gap:10px;width:100%;margin-top:10px;">
+      <button class="btn btn-outline" id="retry-btn" style="flex:1;">إعادة الاختبار</button>
+      <button class="btn btn-seal" id="home-btn-2" style="flex:1;">الصفحة الرئيسية</button>
+    </div>
+  </div>`;
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function bind(){
+  if(state.screen === "start"){
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    document.getElementById("telegram-btn").href = telegramLink();
+  } else if(state.screen === "quiz"){
+    document.querySelectorAll(".opt").forEach(b => {
+      b.addEventListener("click", () => selectAnswer(parseInt(b.dataset.i)));
+    });
+  } else if(state.screen === "result"){
+    document.getElementById("telegram-btn-2").href = telegramLink();
+    document.getElementById("toggle-review-btn").addEventListener("click", () => {
+      state.showReview = !state.showReview;
+      render();
+    });
+    document.getElementById("retry-btn").addEventListener("click", () => {
+      state.current = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.showReview = false;
+      startQuiz();
+    });
+    document.getElementById("home-btn-2").addEventListener("click", goHome);
+  }
+}
+
+function telegramLink(){
+  const msg = encodeURIComponent("أرغب في الاشتراك في معسكر التليجرام لجميع اختبارات صفحة ببساطة");
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+}
+
+function startQuiz(){
+  state.screen = "quiz";
+  state.current = 0;
+  state.locked = false;
+  render();
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(state.timerId);
+  state.timeLeft = TOTAL_TIME_PER_Q;
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    if(state.timeLeft <= 0){
+      clearInterval(state.timerId);
+      if(!state.locked) forceNext(null);
+    } else {
+      updateTimerUI();
+    }
+  }, 1000);
+}
+
+function updateTimerUI(){
+  const fill = document.querySelector(".timer-fill");
+  const num = document.querySelector(".timer-num");
+  if(fill && num){
+    const pct = Math.round((state.timeLeft / TOTAL_TIME_PER_Q) * 100);
+    const color = state.timeLeft <= 10 ? "var(--seal)" : "var(--gold)";
+    fill.style.width = pct + "%";
+    fill.style.background = color;
+    num.textContent = state.timeLeft;
+    num.style.color = color;
+  }
+}
+
+function selectAnswer(i){
+  if(state.locked) return;
+  state.locked = true;
+  clearInterval(state.timerId);
+  state.answers[state.current] = i;
+  const correct = QUESTIONS[state.current][2];
+  document.querySelectorAll(".opt").forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === correct) btn.classList.add("correct");
+    else if(idx === i) btn.classList.add("wrong");
+  });
+  setTimeout(() => nextQuestion(), 800);
+}
+
+function forceNext(i){
+  state.locked = true;
+  state.answers[state.current] = i;
+  const correct = QUESTIONS[state.current][2];
+  document.querySelectorAll(".opt").forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === correct) btn.classList.add("correct");
+  });
+  setTimeout(() => nextQuestion(), 700);
+}
+
+function nextQuestion(){
+  state.locked = false;
+  if(state.current < QUESTIONS.length - 1){
+    state.current++;
+    render();
+    startTimer();
+  } else {
+    clearInterval(state.timerId);
+    state.screen = "result";
+    render();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
